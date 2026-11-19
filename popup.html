@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Clean Urdu & English Typography</title>
+  <link rel="stylesheet" href="urdu.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+    body {
+      width: 330px;
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f172a;
+      color: #f1f5f9;
+      position: relative;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #1e293b;
+    }
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #34d399;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .dot {
+      width: 6px;
+      height: 6px;
+      background: #10b981;
+      border-radius: 50%;
+      box-shadow: 0 0 6px #10b981;
+    }
+    .section-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+      font-weight: 700;
+      margin: 12px 0 8px 0;
+      display: flex;
+      justify-content: space-between;
+    }
+    .urdu-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+    .urdu-label {
+      font-size: 12px;
+      color: #94a3b8;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .urdu-preview {
+      font-family: 'CleanUrduFont', 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif;
+      font-size: 18px;
+      color: #38bdf8;
+      direction: rtl;
+      text-align: right;
+      line-height: 2.2;
+      margin-top: 4px;
+    }
+    .font-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .font-card {
+      display: flex;
+      flex-direction: column;
+      padding: 10px 12px;
+      background: #1e293b;
+      border: 2px solid transparent;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease-in-out;
+    }
+    .font-card:hover {
+      background: #273549;
+      border-color: #3b82f6;
+    }
+    .font-card.active {
+      background: #1e2d4a;
+      border-color: #38bdf8;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+    }
+    .font-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .font-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .font-tag {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+    }
+    .radio-circle {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid #64748b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+    .font-card.active .radio-circle {
+      border-color: #38bdf8;
+      background: #38bdf8;
+    }
+    .font-card.active .radio-circle::after {
+      content: '✓';
+      font-size: 11px;
+      color: #0f172a;
+      font-weight: 900;
+    }
+    .font-desc {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+    .font-sample {
+      font-size: 12px;
+      color: #e2e8f0;
+      padding: 4px 0 2px 0;
+    }
+    .sample-inter {
+      font-family: 'CleanEnglish-Inter', sans-serif;
+    }
+    .sample-lexend {
+      font-family: 'CleanEnglish-Lexend', sans-serif;
+    }
+    .sample-merriweather {
+      font-family: 'CleanEnglish-Merriweather', serif;
+    }
+    #save-toast {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #10b981;
+      color: #ffffff;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease-in-out;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+    }
+    #save-toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+    .footer-note {
+      margin-top: 14px;
+      font-size: 10px;
+      color: #64748b;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="title-row">
+      <span class="title">Clean Typography</span>
+    </div>
+    <div class="badge">
+      <span class="dot"></span> Active
+    </div>
+  </div>
+
+  <div class="section-title">
+    <span>Urdu Script</span>
+    <span style="color: #34d399; font-weight: normal;">Always On ✅</span>
+  </div>
+  <div class="urdu-card">
+    <div class="urdu-label">
+      <span>Jameel Noori / Noto Nastaliq</span>
+      <span>اردو</span>
+    </div>
+    <div class="urdu-preview">
+      خوش خط نستعلیق اور پرسکون مطالعہ
+    </div>
+  </div>
+
+  <div class="section-title">
+    <span>English Reading Font</span>
+  </div>
+  <div class="font-options">
+    <!-- Option 1: Inter -->
+    <div class="font-card" data-font="inter">
+      <div class="font-card-header">
+        <span class="font-name">
+          Inter <span class="font-tag">Modern Sans</span>
+        </span>
+        <div class="radio-circle"></div>
+      </div>
+      <div class="font-desc">Razor-sharp clarity, standard for modern UI & web.</div>
+      <div class="font-sample sample-inter">The quick brown fox jumps over the lazy dog.</div>
+    </div>
+
+    <!-- Option 2: Lexend -->
+    <div class="font-card" data-font="lexend">
+      <div class="font-card-header">
+        <span class="font-name">
+          Lexend <span class="font-tag">Low Eye-Strain</span>
+        </span>
+        <div class="radio-circle"></div>
+      </div>
+      <div class="font-desc">Engineered scientifically for max reading fluency.</div>
+      <div class="font-sample sample-lexend">The quick brown fox jumps over the lazy dog.</div>
+    </div>
+
+    <!-- Option 3: Merriweather -->
+    <div class="font-card" data-font="merriweather">
+      <div class="font-card-header">
+        <span class="font-name">
+          Merriweather <span class="font-tag">Book Serif</span>
+        </span>
+        <div class="radio-circle"></div>
+      </div>
+      <div class="font-desc">Classic warm serif, ideal for long articles & essays.</div>
+      <div class="font-sample sample-merriweather">The quick brown fox jumps over the lazy dog.</div>
+    </div>
+
+    <!-- Option 4: None / Original -->
+    <div class="font-card" data-font="none">
+      <div class="font-card-header">
+        <span class="font-name">
+          Original Site Fonts <span class="font-tag">Default</span>
+        </span>
+        <div class="radio-circle"></div>
+      </div>
+      <div class="font-desc">Keep websites' default English fonts, only style Urdu.</div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    Click any option to apply instantly across all open tabs.
+  </div>
+
+  <div id="save-toast">Saved & Applied! ✅</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

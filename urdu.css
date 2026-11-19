@@ -1,0 +1,435 @@
+﻿/* ==========================================================================
+   Clean Urdu Nastaleeq & English Typography - Universal Web Font Replacer
+   Zero DOM Breakage | Pixel-Perfect Line Heights | Self-Contained Fallback
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Clean Urdu Nastaleeq Font Declarations
+   -------------------------------------------------------------------------- */
+@font-face {
+  font-family: 'CleanUrduFont';
+  font-style: normal;
+  font-weight: 100 500;
+  src: local('Jameel Noori Nastaleeq'),
+       local('Noto Nastaliq Urdu'),
+       url('fonts/NotoNastaliqUrdu-Regular.ttf');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'CleanUrduFont';
+  font-style: normal;
+  font-weight: 600 900;
+  src: local('Noto Nastaliq Urdu Bold'),
+       local('Jameel Noori Nastaleeq'),
+       url('fonts/NotoNastaliqUrdu-Bold.ttf'),
+       local('Noto Nastaliq Urdu'),
+       url('fonts/NotoNastaliqUrdu-Regular.ttf');
+  font-display: swap;
+}
+
+/* --------------------------------------------------------------------------
+   2. Clean English Typography Font Declarations (Bundled Local TTF)
+   -------------------------------------------------------------------------- */
+/* Choice 1: Inter (Clean, Modern, Razor-Sharp Screen UI) */
+@font-face {
+  font-family: 'CleanEnglish-Inter';
+  font-style: normal;
+  font-weight: 100 500;
+  src: url('fonts/Inter-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'CleanEnglish-Inter';
+  font-style: normal;
+  font-weight: 600 900;
+  src: url('fonts/Inter-Bold.ttf') format('truetype');
+  font-display: swap;
+}
+
+/* Choice 2: Lexend (Scientifically engineered for reading speed & eye comfort) */
+@font-face {
+  font-family: 'CleanEnglish-Lexend';
+  font-style: normal;
+  font-weight: 100 500;
+  src: url('fonts/Lexend-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'CleanEnglish-Lexend';
+  font-style: normal;
+  font-weight: 600 900;
+  src: url('fonts/Lexend-Bold.ttf') format('truetype');
+  font-display: swap;
+}
+
+/* Choice 3: Merriweather (Warm, Elegant Editorial Serif for Long Articles) */
+@font-face {
+  font-family: 'CleanEnglish-Merriweather';
+  font-style: normal;
+  font-weight: 100 500;
+  src: url('fonts/Merriweather-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'CleanEnglish-Merriweather';
+  font-style: normal;
+  font-weight: 600 900;
+  src: url('fonts/Merriweather-Bold.ttf') format('truetype');
+  font-display: swap;
+}
+
+/* --------------------------------------------------------------------------
+   3. Unicode-Range Interceptors for English Fonts & Common Web Fonts
+   Urdu characters (U+0600-06FF, etc.) inside these fonts automatically
+   render in Jameel Noori / Noto Nastaliq. English characters stay untouched!
+   -------------------------------------------------------------------------- */
+
+/* Map CleanEnglish fonts so Urdu inside them is always beautiful Nastaleeq */
+@font-face {
+  font-family: 'CleanEnglish-Inter';
+  font-style: normal;
+  font-weight: 100 500;
+  src: local('Jameel Noori Nastaleeq'), local('Noto Nastaliq Urdu'), url('fonts/NotoNastaliqUrdu-Regular.ttf');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: 'CleanEnglish-Inter';
+  font-style: normal;
+  weight: 600 900;
+  src: local('Noto Nastaliq Urdu Bold'), local('Jameel Noori Nastaleeq'), url('fonts/NotoNastaliqUrdu-Bold.ttf');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: 'CleanEnglish-Lexend';
+  font-style: normal;
+  font-weight: 100 500;
+  src: local('Jameel Noori Nastaleeq'), local('Noto Nastaliq Urdu'), url('fonts/NotoNastaliqUrdu-Regular.ttf');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: 'CleanEnglish-Lexend';
+  font-style: normal;
+  font-weight: 600 900;
+  src: local('Noto Nastaliq Urdu Bold'), local('Jameel Noori Nastaleeq'), url('fonts/NotoNastaliqUrdu-Bold.ttf');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: 'CleanEnglish-Merriweather';
+  font-style: normal;
+  font-weight: 100 500;
+  src: local('Jameel Noori Nastaleeq'), local('Noto Nastaliq Urdu'), url('fonts/NotoNastaliqUrdu-Regular.ttf');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: 'CleanEnglish-Merriweather';
+  font-style: normal;
+  font-weight: 600 900;
+  src: local('Noto Nastaliq Urdu Bold'), local('Jameel Noori Nastaleeq'), url('fonts/NotoNastaliqUrdu-Bold.ttf');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+/* Interceptors for standard web fonts */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 100 500;
+  src: local('Jameel Noori Nastaleeq'), local('Noto Nastaliq Urdu'), url('fonts/NotoNastaliqUrdu-Regular.ttf');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 600 900;
+  src: local('Noto Nastaliq Urdu Bold'), local('Jameel Noori Nastaleeq'), url('fonts/NotoNastaliqUrdu-Bold.ttf');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 100 500;
+  src: local('Jameel Noori Nastaleeq'), local('Noto Nastaliq Urdu'), url('fonts/NotoNastaliqUrdu-Regular.ttf');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 600 900;
+  src: local('Noto Nastaliq Urdu Bold'), local('Jameel Noori Nastaleeq'), url('fonts/NotoNastaliqUrdu-Bold.ttf');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: 'Google Sans Text';
+  font-style: normal;
+  font-weight: 100 500;
+  src: local('Jameel Noori Nastaleeq'), local('Noto Nastaliq Urdu'), url('fonts/NotoNastaliqUrdu-Regular.ttf');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: 'Google Sans Text';
+  font-style: normal;
+  font-weight: 600 900;
+  src: local('Noto Nastaliq Urdu Bold'), local('Jameel Noori Nastaleeq'), url('fonts/NotoNastaliqUrdu-Bold.ttf');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: 'Arial';
+  font-style: normal;
+  font-weight: 100 500;
+  src: local('Jameel Noori Nastaleeq'), local('Noto Nastaliq Urdu'), url('fonts/NotoNastaliqUrdu-Regular.ttf');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: 'Arial';
+  font-style: normal;
+  font-weight: 600 900;
+  src: local('Noto Nastaliq Urdu Bold'), local('Jameel Noori Nastaleeq'), url('fonts/NotoNastaliqUrdu-Bold.ttf');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: 'Segoe UI';
+  font-style: normal;
+  font-weight: 100 500;
+  src: local('Jameel Noori Nastaleeq'), local('Noto Nastaliq Urdu'), url('fonts/NotoNastaliqUrdu-Regular.ttf');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: 'Segoe UI';
+  font-style: normal;
+  font-weight: 600 900;
+  src: local('Noto Nastaliq Urdu Bold'), local('Jameel Noori Nastaleeq'), url('fonts/NotoNastaliqUrdu-Bold.ttf');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: 'Segoe UI Historic';
+  font-style: normal;
+  font-weight: 100 900;
+  src: local('Jameel Noori Nastaleeq'), local('Noto Nastaliq Urdu'), url('fonts/NotoNastaliqUrdu-Regular.ttf');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: 'Segoe UI Variable';
+  font-style: normal;
+  font-weight: 100 900;
+  src: local('Jameel Noori Nastaleeq'), local('Noto Nastaliq Urdu'), url('fonts/NotoNastaliqUrdu-Regular.ttf');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: 'Segoe UI Variable Text';
+  font-style: normal;
+  font-weight: 100 900;
+  src: local('Jameel Noori Nastaleeq'), local('Noto Nastaliq Urdu'), url('fonts/NotoNastaliqUrdu-Regular.ttf');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: 'Tahoma';
+  font-style: normal;
+  font-weight: 100 500;
+  src: local('Jameel Noori Nastaleeq'), local('Noto Nastaliq Urdu'), url('fonts/NotoNastaliqUrdu-Regular.ttf');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: 'Tahoma';
+  font-style: normal;
+  font-weight: 600 900;
+  src: local('Noto Nastaliq Urdu Bold'), local('Jameel Noori Nastaleeq'), url('fonts/NotoNastaliqUrdu-Bold.ttf');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: 'Helvetica';
+  font-style: normal;
+  font-weight: 100 900;
+  src: local('Jameel Noori Nastaleeq'), local('Noto Nastaliq Urdu'), url('fonts/NotoNastaliqUrdu-Regular.ttf');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: 'Helvetica Neue';
+  font-style: normal;
+  font-weight: 100 900;
+  src: local('Jameel Noori Nastaleeq'), local('Noto Nastaliq Urdu'), url('fonts/NotoNastaliqUrdu-Regular.ttf');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: 'TwitterChirp';
+  font-style: normal;
+  font-weight: 100 900;
+  src: local('Jameel Noori Nastaleeq'), local('Noto Nastaliq Urdu'), url('fonts/NotoNastaliqUrdu-Regular.ttf');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 500;
+  src: local('Jameel Noori Nastaleeq'), local('Noto Nastaliq Urdu'), url('fonts/NotoNastaliqUrdu-Regular.ttf');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600 900;
+  src: local('Noto Nastaliq Urdu Bold'), local('Jameel Noori Nastaleeq'), url('fonts/NotoNastaliqUrdu-Bold.ttf');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: 'Calibri';
+  font-style: normal;
+  font-weight: 100 900;
+  src: local('Jameel Noori Nastaleeq'), local('Noto Nastaliq Urdu'), url('fonts/NotoNastaliqUrdu-Regular.ttf');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: 'Verdana';
+  font-style: normal;
+  font-weight: 100 900;
+  src: local('Jameel Noori Nastaleeq'), local('Noto Nastaliq Urdu'), url('fonts/NotoNastaliqUrdu-Regular.ttf');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: 'Times New Roman';
+  font-style: normal;
+  font-weight: 100 900;
+  src: local('Jameel Noori Nastaleeq'), local('Noto Nastaliq Urdu'), url('fonts/NotoNastaliqUrdu-Regular.ttf');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: 'Söhne';
+  font-style: normal;
+  font-weight: 100 900;
+  src: local('Jameel Noori Nastaleeq'), local('Noto Nastaliq Urdu'), url('fonts/NotoNastaliqUrdu-Regular.ttf');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 100 900;
+  src: local('Jameel Noori Nastaleeq'), local('Noto Nastaliq Urdu'), url('fonts/NotoNastaliqUrdu-Regular.ttf');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: 'YouTube Sans';
+  font-style: normal;
+  font-weight: 100 900;
+  src: local('Jameel Noori Nastaleeq'), local('Noto Nastaliq Urdu'), url('fonts/NotoNastaliqUrdu-Regular.ttf');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 100 900;
+  src: local('Jameel Noori Nastaleeq'), local('Noto Nastaliq Urdu'), url('fonts/NotoNastaliqUrdu-Regular.ttf');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-weight: 100 900;
+  src: local('Jameel Noori Nastaleeq'), local('Noto Nastaliq Urdu'), url('fonts/NotoNastaliqUrdu-Regular.ttf');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: 'Noto Sans Arabic';
+  font-style: normal;
+  font-weight: 100 900;
+  src: local('Jameel Noori Nastaleeq'), local('Noto Nastaliq Urdu'), url('fonts/NotoNastaliqUrdu-Regular.ttf');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-weight: 100 900;
+  src: local('Jameel Noori Nastaleeq'), local('Noto Nastaliq Urdu'), url('fonts/NotoNastaliqUrdu-Regular.ttf');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: 'Dubai';
+  font-style: normal;
+  font-weight: 100 900;
+  src: local('Jameel Noori Nastaleeq'), local('Noto Nastaliq Urdu'), url('fonts/NotoNastaliqUrdu-Regular.ttf');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: 'Simplified Arabic';
+  font-style: normal;
+  font-weight: 100 900;
+  src: local('Jameel Noori Nastaleeq'), local('Noto Nastaliq Urdu'), url('fonts/NotoNastaliqUrdu-Regular.ttf');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: 'Traditional Arabic';
+  font-style: normal;
+  font-weight: 100 900;
+  src: local('Jameel Noori Nastaleeq'), local('Noto Nastaliq Urdu'), url('fonts/NotoNastaliqUrdu-Regular.ttf');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: 'Arabic Typesetting';
+  font-style: normal;
+  font-weight: 100 900;
+  src: local('Jameel Noori Nastaleeq'), local('Noto Nastaliq Urdu'), url('fonts/NotoNastaliqUrdu-Regular.ttf');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: 'Urdu Typesetting';
+  font-style: normal;
+  font-weight: 100 900;
+  src: local('Jameel Noori Nastaleeq'), local('Noto Nastaliq Urdu'), url('fonts/NotoNastaliqUrdu-Regular.ttf');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+/* --------------------------------------------------------------------------
+   4. Vertical Spacing & Rhythm for Nastaleeq
+   -------------------------------------------------------------------------- */
+:lang(ur),
+:lang(ur-PK),
+[lang="ur"],
+[lang="ur-PK"] {
+  font-family: 'CleanUrduFont', 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', system-ui, sans-serif !important;
+  line-height: 2.1 !important;
+  word-spacing: 0.05em;
+}
+
+[dir="rtl"],
+[dir="auto"],
+p:has(*[dir="rtl"]),
+div:has(*[dir="rtl"]) {
+  line-height: 2.1 !important;
+  word-spacing: 0.04em;
+}
+
+/* AI Chat interfaces */
+message-content p,
+div.model-response-text p,
+div.query-content p,
+.font-claude-message,
+[data-message-author-role] p {
+  line-height: 2.1 !important;
+}

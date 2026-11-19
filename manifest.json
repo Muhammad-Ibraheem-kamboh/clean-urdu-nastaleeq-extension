@@ -1,0 +1,39 @@
+﻿{
+  "manifest_version": 3,
+  "name": "Clean Urdu & English Typography",
+  "version": "2.2",
+  "description": "Clean Urdu Nastaleeq and selectable high-readability English fonts (Inter, Lexend, Merriweather) without breaking layouts.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "css": ["urdu.css"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "fonts/*"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
