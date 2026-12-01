@@ -1,4 +1,8 @@
-﻿# Clean Urdu & English Typography (Chrome Extension) ✍️
+﻿<p align="center">
+  <img src="icon128.png" alt="Clean Urdu & English Typography Logo" width="84" />
+</p>
+
+# Clean Urdu & English Typography (Chrome Extension) ✍️
 
 <p align="center">
   <img src="preview.png" alt="Extension Popup Interface" width="380">
